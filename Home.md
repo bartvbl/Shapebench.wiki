@@ -28,7 +28,93 @@ Here's what you will need for adding a method to this benchmark:
 
 ### C++ method
 
+#### Step 1: Create a method class
 
+
+
+`namespace ShapeBench {
+    struct MethodName : public ShapeBench::Method<DescriptorType> {
+        static void init(const nlohmann::json& config) { }
+
+        __host__ __device__ static __inline__ float computeDescriptorDistance(
+                const DescriptorType& descriptor,
+                const DescriptorType& otherDescriptor,
+                float earlyExitThreshold) { }
+
+        static bool usesMeshInput() {
+            return false;
+        }
+
+        static bool usesPointCloudInput() {
+            return false;
+        }
+
+        static bool hasGPUKernels() {
+            return false;
+        }
+
+        static bool shouldUseGPUKernel() {
+            return false;
+        }
+
+        static ShapeDescriptor::gpu::array<DescriptorType> computeDescriptors(
+                const ShapeDescriptor::gpu::Mesh& mesh,
+                const ShapeDescriptor::gpu::array<ShapeDescriptor::OrientedPoint>& device_descriptorOrigins,
+                const nlohmann::json& config,
+                const std::vector<float>& supportRadii,
+                uint64_t randomSeed) {
+            Method<DescriptorType>::throwIncompatibleException();
+            return {};
+        }
+        static ShapeDescriptor::gpu::array<DescriptorType> computeDescriptors(
+                const ShapeDescriptor::gpu::PointCloud& cloud,
+                const ShapeDescriptor::gpu::array<ShapeDescriptor::OrientedPoint>& device_descriptorOrigins,
+                const nlohmann::json& config,
+                const std::vector<float>& supportRadii,
+                uint64_t randomSeed) {
+            Method<DescriptorType>::throwIncompatibleException();
+            return {};
+        }
+
+        static ShapeDescriptor::cpu::array<DescriptorType> computeDescriptors(
+                const ShapeDescriptor::cpu::Mesh& mesh,
+                const ShapeDescriptor::cpu::array<ShapeDescriptor::OrientedPoint>& descriptorOrigins,
+                const nlohmann::json& config,
+                const std::vector<float>& supportRadii,
+                uint64_t randomSeed) {
+            Method<DescriptorType>::throwIncompatibleException();
+            return {};
+        }
+
+        static ShapeDescriptor::cpu::array<DescriptorType> computeDescriptors(
+                const ShapeDescriptor::cpu::PointCloud& cloud,
+                const ShapeDescriptor::cpu::array<ShapeDescriptor::OrientedPoint>& descriptorOrigins,
+                const nlohmann::json& config,
+                const std::vector<float>& supportRadii,
+                uint64_t randomSeed) {
+            Method<DescriptorType>::throwIncompatibleException();
+            return {};
+        }
+
+        static ShapeBench::IntersectingAreaEstimationStrategy getIntersectingAreaEstimationStrategy() {
+            return ShapeBench::IntersectingAreaEstimationStrategy::FAST_SPHERICAL;
+        }
+
+        static bool isPointInSupportVolume(float supportRadius, ShapeDescriptor::OrientedPoint descriptorOrigin, ShapeDescriptor::cpu::float3 samplePoint) {
+            return false;
+        }
+
+        static std::string getName() {
+            return "METHODNAMEGOESHERE";
+        }
+
+        static nlohmann::json getMetadata() {
+            nlohmann::json metadata;
+            metadata["METHODConfigurationValue"] = 10;
+            return metadata;
+        }
+    };
+}`
 
 ### Python method
 
