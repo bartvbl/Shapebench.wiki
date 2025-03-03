@@ -2,9 +2,10 @@
 
 ## Aim
 
-This benchmark is intended to evaluate algorithms that discover point to point correspondences between 3D surfaces through the use of local 3D shape descriptors. A local 3D shape descriptor is a representation of all 3D surfaces surrounding a point, usually in the form of an array of numbers. Descriptors can be compared much faster than 3D surfaces, and have the potential to be indexed for faster retrieval. 
+This benchmark is intended to evaluate algorithms that discover point to point correspondences between 3D surfaces through the use of local 3D shape descriptors. A local 3D shape descriptor is a representation of all 3D surfaces contained within a volume surrounding a point. These surfaces are usually represented by the descriptor in the form of an array of numbers. Descriptors can be compared much faster than 3D surfaces, and have the potential to be indexed for faster retrieval. 
 
-The benchmark subjects descriptor methods to 
+Many algorithms producing these representations of 3D surfaces have been proposed to date (we'll refer to them as `methods`). Methods must Since methods represent geometric information of any resolution into what is usually a fixed-sized array, the operation performed by a method is inherently lossy. Meanwhile, practical applications of 3D recognition methods must contend with all complexities caused by real-world phenomena. This includes amongst others various kinds of noise induced by the means by which a 3D shape has been captured, portions of shapes being missing (occlusion), or additional objects being present within the vicinity of an object of interest (clutter). 
+
 
 ## Construction
 
@@ -28,93 +29,7 @@ Here's what you will need for adding a method to this benchmark:
 
 ### C++ method
 
-#### Step 1: Create a method class
-
-
-
-`namespace ShapeBench {
-    struct MethodName : public ShapeBench::Method<DescriptorType> {
-        static void init(const nlohmann::json& config) { }
-
-        __host__ __device__ static __inline__ float computeDescriptorDistance(
-                const DescriptorType& descriptor,
-                const DescriptorType& otherDescriptor,
-                float earlyExitThreshold) { }
-
-        static bool usesMeshInput() {
-            return false;
-        }
-
-        static bool usesPointCloudInput() {
-            return false;
-        }
-
-        static bool hasGPUKernels() {
-            return false;
-        }
-
-        static bool shouldUseGPUKernel() {
-            return false;
-        }
-
-        static ShapeDescriptor::gpu::array<DescriptorType> computeDescriptors(
-                const ShapeDescriptor::gpu::Mesh& mesh,
-                const ShapeDescriptor::gpu::array<ShapeDescriptor::OrientedPoint>& device_descriptorOrigins,
-                const nlohmann::json& config,
-                const std::vector<float>& supportRadii,
-                uint64_t randomSeed) {
-            Method<DescriptorType>::throwIncompatibleException();
-            return {};
-        }
-        static ShapeDescriptor::gpu::array<DescriptorType> computeDescriptors(
-                const ShapeDescriptor::gpu::PointCloud& cloud,
-                const ShapeDescriptor::gpu::array<ShapeDescriptor::OrientedPoint>& device_descriptorOrigins,
-                const nlohmann::json& config,
-                const std::vector<float>& supportRadii,
-                uint64_t randomSeed) {
-            Method<DescriptorType>::throwIncompatibleException();
-            return {};
-        }
-
-        static ShapeDescriptor::cpu::array<DescriptorType> computeDescriptors(
-                const ShapeDescriptor::cpu::Mesh& mesh,
-                const ShapeDescriptor::cpu::array<ShapeDescriptor::OrientedPoint>& descriptorOrigins,
-                const nlohmann::json& config,
-                const std::vector<float>& supportRadii,
-                uint64_t randomSeed) {
-            Method<DescriptorType>::throwIncompatibleException();
-            return {};
-        }
-
-        static ShapeDescriptor::cpu::array<DescriptorType> computeDescriptors(
-                const ShapeDescriptor::cpu::PointCloud& cloud,
-                const ShapeDescriptor::cpu::array<ShapeDescriptor::OrientedPoint>& descriptorOrigins,
-                const nlohmann::json& config,
-                const std::vector<float>& supportRadii,
-                uint64_t randomSeed) {
-            Method<DescriptorType>::throwIncompatibleException();
-            return {};
-        }
-
-        static ShapeBench::IntersectingAreaEstimationStrategy getIntersectingAreaEstimationStrategy() {
-            return ShapeBench::IntersectingAreaEstimationStrategy::FAST_SPHERICAL;
-        }
-
-        static bool isPointInSupportVolume(float supportRadius, ShapeDescriptor::OrientedPoint descriptorOrigin, ShapeDescriptor::cpu::float3 samplePoint) {
-            return false;
-        }
-
-        static std::string getName() {
-            return "METHODNAMEGOESHERE";
-        }
-
-        static nlohmann::json getMetadata() {
-            nlohmann::json metadata;
-            metadata["METHODConfigurationValue"] = 10;
-            return metadata;
-        }
-    };
-}`
+All methods are found in the src/methods directory in this repository. To create a new method, [make a copy of the template file](https://github.com/bartvbl/Shapebench/blob/main/src/methods/__methodTemplate.h) and place it in the same directory. There are step-by-step instructions inside this file. You can also refer to the other methods in the directory to see how they do things.
 
 ### Python method
 
