@@ -4,8 +4,12 @@
 
 This benchmark is intended to evaluate algorithms that discover point to point correspondences between 3D surfaces through the use of local 3D shape descriptors. A local 3D shape descriptor is a representation of all 3D surfaces contained within a volume surrounding a point. These surfaces are usually represented by the descriptor in the form of an array of numbers. Descriptors can be compared much faster than 3D surfaces, and have the potential to be indexed for faster retrieval. 
 
-Many algorithms producing these representations of 3D surfaces have been proposed to date (we'll refer to them as `methods`). Methods must Since methods represent geometric information of any resolution into what is usually a fixed-sized array, the operation performed by a method is inherently lossy. Meanwhile, practical applications of 3D recognition methods must contend with all complexities caused by real-world phenomena. This includes amongst others various kinds of noise induced by the means by which a 3D shape has been captured, portions of shapes being missing (occlusion), or additional objects being present within the vicinity of an object of interest (clutter). 
+Many algorithms producing these representations of 3D surfaces have been proposed to date (we'll refer to them as `methods`). To be practically applicable, a method must be able to correctly identify matching surfaces under a wide variety of conditions. These include:
+* Clutter: additional objects being present within the vicinity of an object of interest
+* Occlusion: portions of shapes being missing
+* Noise in the surfaces being compared induced by the method by which those surfaces were captured
 
+This benchmark aims to measure the impact of each of these phenomena on the matching performance of a given method. Real-world captures of 3D data inherently contain a combination of the conditions listed above. The benchmark therefore simulates the effect of these conditions on CAD-like objects, which allows assessing the impact of each phenomenon individually. This is done by applying a sequence of one or more "filters", which each apply a fixed-function modification on the input object. 
 
 ## Construction
 
