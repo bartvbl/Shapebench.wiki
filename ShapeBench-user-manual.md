@@ -1,5 +1,3 @@
-# ShapeBench user manual
-
 ![](https://raw.githubusercontent.com/bartvbl/Shapebench/refs/heads/main/misc/wiki-images/correspondences.svg)
 
 ## Aim
