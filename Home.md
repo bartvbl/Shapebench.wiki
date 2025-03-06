@@ -13,7 +13,7 @@ Many algorithms producing these representations of 3D surfaces have been propose
 
 This benchmark aims to measure the impact of each of these phenomena on the matching performance of a given method. Real-world captures of 3D data inherently contain a combination of the conditions listed above. The benchmark therefore simulates the effect of these conditions on CAD-like objects, which allows assessing the impact of each phenomenon in isolation. 
 
-## Construction
+## Benchmark Architecture
 
 This is done by applying a sequence of one or more "filters", which each apply a fixed-function modification on the input object, and measuring the extent to which a method is able to determine .
 
